@@ -128,8 +128,9 @@ const server = http.createServer(async (req, res) => {
       req.headers.origin !== "http://" + req.headers.host
     )
       return json(403, { error: "Local requests only." });
-    if (req.method === "GET" && Object.hasOwn(files, req.url)) {
-      const file = files[req.url];
+    const pathname = req.url.split("?", 1)[0];
+    if (req.method === "GET" && Object.hasOwn(files, pathname)) {
+      const file = files[pathname];
       res.setHeader(
         "Content-Type",
         mime[file.split(".").pop()] + "; charset=utf-8",

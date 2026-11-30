@@ -43,7 +43,7 @@ export function setupCollection(catalog, select, onSelect) {
       li.dataset.method = proof.method;
       const a = document.createElement("a");
       a.href = "#" + proof.id;
-      a.textContent = proof.name;
+      a.textContent = datedTitle(proof.id, proof.name);
       a.onclick = () => {
         document.getElementById("catalog-index").open = false;
       };

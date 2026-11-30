@@ -1,6 +1,6 @@
 import { proofHistory, datedTitle } from "./proof-history.mjs";
 import { drawConstruction, explainSetup } from "./notebook.mjs";
-import { setupCollection, proofModel } from "./collection.mjs";
+import { setupCollection, proofModel } from "./collection.mjs?v=22dc5e24cd";
 import { lessons, translate } from "./translate.mjs";
 const $ = (id) => document.getElementById(id);
 const source = $("source"),
@@ -97,9 +97,13 @@ function option(value, name) {
   o.textContent = name;
   select.add(o);
 }
-lessons.forEach((l, i) =>
-  option(String(i), localEdition ? l.name : datedTitle(i, l.name)),
-);
+function exampleTitle(i) {
+  const lesson = lessons[i];
+  return localEdition && (drafts[i] ?? lesson.text) !== lesson.text
+    ? lesson.name
+    : datedTitle(i, lesson.name);
+}
+lessons.forEach((_, i) => option(String(i), exampleTitle(i)));
 function draftTitle(id) {
   return (
     drafts[id]
@@ -519,6 +523,9 @@ function saveText() {
   drafts[active] = source.value;
   if (active.startsWith("draft-"))
     select.selectedOptions[0].textContent = draftTitle(active);
+  else if (localEdition && lessons[active])
+    select.selectedOptions[0].textContent = exampleTitle(active);
+  showProofHistory();
   persist();
   render();
 }
@@ -569,6 +576,17 @@ function resetInk() {
   paint();
   $("inkstatus").textContent = "Write a new passage";
 }
+function showProofHistory() {
+  const original = !localEdition || source.value === lessons[active]?.text;
+  const history = original && proofHistory[active];
+  $("proof-history").hidden = !history;
+  if (history) {
+    $("history-date").textContent = history.date;
+    $("history-note").textContent = history.note;
+    $("history-link").href = history.url;
+    $("history-link").textContent = history.title;
+  }
+}
 function openDraft(id) {
   active = id;
   $("paper-title").textContent =
@@ -583,14 +601,7 @@ function openDraft(id) {
   $("proof-meta").textContent = classic
     ? classic.topic + " · " + classic.method
     : "";
-  const history = !localEdition && proofHistory[id];
-  $("proof-history").hidden = !history;
-  if (history) {
-    $("history-date").textContent = history.date;
-    $("history-note").textContent = history.note;
-    $("history-link").href = history.url;
-    $("history-link").textContent = history.title;
-  }
+  showProofHistory();
   $("goalbox").open = false;
   selected = 0;
   resetInk();
