@@ -1,7 +1,7 @@
-import { proofHistory, datedTitle } from "./proof-history.mjs";
+import { proofHistory, datedTitle } from "./proof-history.mjs?v=420d93f521";
 import { drawConstruction, explainSetup } from "./notebook.mjs";
-import { setupCollection, proofModel } from "./collection.mjs?v=22dc5e24cd";
-import { lessons, translate } from "./translate.mjs";
+import { setupCollection, proofModel } from "./collection.mjs?v=307d084b43";
+import { lessons, translate } from "./translate.mjs?v=636d82fbf1";
 const $ = (id) => document.getElementById(id);
 const source = $("source"),
   select = $("lesson"),
@@ -52,11 +52,12 @@ document.querySelector(".studio-header").addEventListener("keydown", (e) => {
     navToggle.focus();
   }
 });
+const lessonsById = new Map(lessons.map(lesson => [lesson.id, lesson]));
 let classic = null,
   catalog = null;
 function measure(name, extra = {}) {
   if (localEdition || !window.gtag) return;
-  const lesson = lessons[Number(active)];
+  const lesson = lessonsById.get(active);
   window.gtag("event", name, {
     proof_id: classic?.id || "intro-" + active,
     proof_topic: classic?.topic || lesson?.topic,
@@ -97,13 +98,13 @@ function option(value, name) {
   o.textContent = name;
   select.add(o);
 }
-function exampleTitle(i) {
-  const lesson = lessons[i];
-  return localEdition && (drafts[i] ?? lesson.text) !== lesson.text
+function exampleTitle(id) {
+  const lesson = lessonsById.get(id);
+  return localEdition && (drafts[id] ?? lesson.text) !== lesson.text
     ? lesson.name
-    : datedTitle(i, lesson.name);
+    : datedTitle(id, lesson.name);
 }
-lessons.forEach((_, i) => option(String(i), exampleTitle(i)));
+lessons.forEach(({id}) => option(id, exampleTitle(id)));
 function draftTitle(id) {
   return (
     drafts[id]
@@ -112,7 +113,7 @@ function draftTitle(id) {
       ?.slice(0, 45) || "Untitled proof"
   );
 }
-for (const k of Object.keys(drafts).filter((k) => k.startsWith("draft-")))
+for (const k of Object.keys(drafts).filter((k) => !lessonsById.has(k)))
   option(k, draftTitle(k));
 function state(s, text) {
   $("state").dataset.state = s;
@@ -521,9 +522,9 @@ async function check() {
 }
 function saveText() {
   drafts[active] = source.value;
-  if (active.startsWith("draft-"))
+  if (!lessonsById.has(active))
     select.selectedOptions[0].textContent = draftTitle(active);
-  else if (localEdition && lessons[active])
+  else if (localEdition && lessonsById.get(active))
     select.selectedOptions[0].textContent = exampleTitle(active);
   showProofHistory();
   persist();
@@ -577,7 +578,7 @@ function resetInk() {
   $("inkstatus").textContent = "Write a new passage";
 }
 function showProofHistory() {
-  const original = !localEdition || source.value === lessons[active]?.text;
+  const original = !localEdition || source.value === lessonsById.get(active)?.text;
   const history = original && proofHistory[active];
   $("proof-history").hidden = !history;
   if (history) {
@@ -591,12 +592,12 @@ function openDraft(id) {
   active = id;
   $("paper-title").textContent =
     classic?.name ??
-    (!localEdition ? lessons[Number(id)]?.name : null) ??
+    (!localEdition ? lessonsById.get(id)?.name : null) ??
     "Mathematical proof";
   select.value = id;
   source.value = classic
     ? classic.rows.map((r) => r.source).join("\n\n")
-    : (drafts[id] ?? lessons[Number(id)]?.text ?? "");
+    : (drafts[id] ?? lessonsById.get(id)?.text ?? "");
   $("proof-meta").hidden = !classic;
   $("proof-meta").textContent = classic
     ? classic.topic + " · " + classic.method
@@ -677,7 +678,7 @@ canvas.onpointerdown = (e) => {
   if (
     !active.startsWith("draft-") &&
     !strokes.length &&
-    source.value === lessons[Number(active)]?.text
+    source.value === lessonsById.get(active)?.text
   )
     newDraft();
   if (!strokes.length) inkBase = source.value;
@@ -842,7 +843,7 @@ Promise.all([
       classic = proof;
       openDraft(id);
       document.title =
-        (proof?.name || lessons[Number(id)]?.name) + " · Proof notebook";
+        (proof?.name || lessonsById.get(id)?.name) + " · Proof notebook";
       measure("proof_open");
     });
     return;

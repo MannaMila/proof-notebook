@@ -214,12 +214,6 @@ export const proofHistory = {
     "Read Dedekind’s theorem 140",
     "https://sgslogic.net/t20/courses/math140/dedekind-book.pdf#page=54",
   ),
-  5: record(
-    "2026 exercise",
-    "This 2026 exercise illustrates an existential witness: for any rational x, choose y = x + 1.",
-    "Learn about existential quantification",
-    wiki("Existential_quantification"),
-  ),
   6: binomial,
 };
 export function datedTitle(id, name) {

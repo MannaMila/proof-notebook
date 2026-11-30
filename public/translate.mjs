@@ -2,6 +2,7 @@
 // and generated tactics reach Lean. Every nonempty source line keeps its origin.
 export const lessons = [
   {
+    id: "0",
     name: "The sum of two even integers",
     topic: "Number theory",
     text: `Let a and b be even integers.
@@ -12,6 +13,7 @@ Choose r + s as the witness.
 Then a + b = 2(r + s) by substitution.`,
   },
   {
+    id: "1",
     name: "The square of an odd integer",
     topic: "Number theory",
     text: `Let n be an odd integer.
@@ -21,6 +23,7 @@ Choose 2k² + 2k as the witness.
 Thus n² = 2(2k² + 2k) + 1 by algebra.`,
   },
   {
+    id: "2",
     name: "A chain of implications",
     topic: "Logic",
     text: `Let P, Q and R be propositions.
@@ -32,6 +35,7 @@ Hence Q by modus ponens.
 Thus R by modus ponens.`,
   },
   {
+    id: "3",
     name: "Transitivity of order",
     topic: "Inequalities",
     text: `Let x, y and z be integers.
@@ -41,6 +45,7 @@ Show that x < z.
 Therefore x < z by transitivity.`,
   },
   {
+    id: "4",
     name: "Commuting a sum",
     topic: "Algebra",
     text: `Let x and y be natural numbers.
@@ -48,13 +53,7 @@ Prove x + y + 1 = y + x + 1.
 Thus x + y + 1 = y + x + 1 by algebra.`,
   },
   {
-    name: "A rational witness",
-    topic: "Quantifiers",
-    text: `For every rational number x, there exists y ∈ ℚ such that y = x + 1.
-Choose x + 1 as the witness.
-Thus x + 1 = x + 1 by reflexivity.`,
-  },
-  {
+    id: "6",
     name: "Expanding a binomial",
     topic: "Algebra",
     text: `For any integers x and y, (x + y)² = x² + 2xy + y².

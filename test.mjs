@@ -67,7 +67,7 @@ test("every published picker entry has a dated record and a reading link", async
   );
   const items = [
     ...proofs,
-    ...lessons.map((lesson, i) => ({ ...lesson, id: String(i) })),
+    ...lessons,
   ];
   assert.deepEqual(
     Object.keys(proofHistory).sort(),

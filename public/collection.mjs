@@ -1,4 +1,4 @@
-import { datedTitle } from "./proof-history.mjs";
+import { datedTitle } from "./proof-history.mjs?v=420d93f521";
 
 // A static reader for the excerpts and goal states exported by build-classics.py.
 function categoryGroup(name) {

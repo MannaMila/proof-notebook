@@ -32,7 +32,7 @@ A green live check means the local Lean compiler accepted the displayed formal p
 
 ## Supported mathematics
 
-The immediate translator understands short proof sentences, formulas and equation chains. It covers elementary integer and natural arithmetic, rational variables and division, parity witnesses, inequalities, propositional deductions and typed quantifiers. The guide in the notebook gives accepted phrases. In the local edition, the seven examples are editable. Common textbook notation includes juxtaposition, squared and cubed powers, arrows, comparison symbols and selected LaTeX commands.
+The immediate translator understands short proof sentences, formulas and equation chains. It covers elementary integer and natural arithmetic, rational variables and division, parity witnesses, inequalities, propositional deductions and typed quantifiers. The guide in the notebook gives accepted phrases. In the local edition, the six examples are editable. Common textbook notation includes juxtaposition, squared and cubed powers, arrows, comparison symbols and selected LaTeX commands.
 
 The instant reader uses a grammar. Unrecognized passages remain visible for correction. The optional on-device prose reader can suggest a draft in that grammar. Its suggestions can change a mathematical detail or miss a step. Compare them with the original before opening the suggested draft and inspecting the checked result. Advanced textbook proofs, arbitrary LaTeX documents, page layout reconstruction and general Lean tactics extend beyond the current reader.
 
@@ -44,7 +44,7 @@ Serve the files in **public/** on a static host. The local-edition link points t
 python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 ```
 
-The static edition contains 30 classic proofs in six subjects, plus the seven introductory examples from the local editor. Open the index to browse by topic or filter by proof technique. Each classic has a shareable URL fragment. Clicking a passage or a Lean line displays its explanation and the saved goal before that step. The static host serves files; the reader needs no Lean installation.
+The static edition contains 30 classic proofs in six subjects, plus the six introductory examples from the local editor. Open the index to browse by topic or filter by proof technique. Each classic has a shareable URL fragment. Clicking a passage or a Lean line displays its explanation and the saved goal before that step. The static host serves files; the reader needs no Lean installation.
 
 The collection is authored in `proofs/Classics.lean`. Each annotation links a mathematical passage and explanation to the actual code below it. To regenerate `public/classics.json`, run `python3 scripts/build-classics.py /path/to/mathlib-workspace` with Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474` already built in that workspace. The script compiles the annotated proofs with goal traces, rejects warnings or errors, and writes the collection only after all 30 pass.
 

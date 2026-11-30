@@ -46,15 +46,6 @@
     "lean": "4.33.1"
   },
   {
-    "source": "For every rational number x, there exists y ∈ ℚ such that y = x + 1.\nChoose x + 1 as the witness.\nThus x + 1 = x + 1 by reflexivity.",
-    "code": "theorem notebook_proof\n    : ∀ x : Rat, ∃ y : Rat, y = x + 1 := by\n  intro x\n  refine ⟨x + 1, ?_⟩\n  have step1 : x + 1 = x + 1 := by rfl\n  exact step1",
-    "goals": {
-      "1": "x : Rat\n⊢ ∃ y, y = x + 1",
-      "2": "x : Rat\n⊢ x + 1 = x + 1"
-    },
-    "lean": "4.33.1"
-  },
-  {
     "source": "For any integers x and y, (x + y)² = x² + 2xy + y².\n\nProof. (x + y)² = (x + y)(x + y) = x² + xy + yx + y² = x² + 2xy + y².",
     "code": "theorem notebook_proof\n    : ∀ x y : Int, (x + y) ^ 2 = x ^ 2 + 2 * x * y + y ^ 2 := by\n  intro x y\n  have step1 : (x + y) ^ 2 = x ^ 2 + 2 * x * y + y ^ 2 := calc\n    (x + y) ^ 2 = (x + y) * (x + y) := by grind\n    _ = x ^ 2 + x * y + y * x + y ^ 2 := by grind\n    _ = x ^ 2 + 2 * x * y + y ^ 2 := by grind\n  exact step1",
     "goals": {
