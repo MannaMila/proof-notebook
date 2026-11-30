@@ -754,6 +754,26 @@ html[data-edition="local"] [data-reader-only] {
     sans-serif;
   margin: 0 0 12px;
 }
+#proof-history {
+  border-inline-start: 3px solid var(--gold);
+  padding: 2px 0 2px 12px;
+  margin: 0 0 16px;
+  font:
+    400 0.95rem/1.5 system-ui,
+    sans-serif;
+}
+#proof-history p {
+  margin: 0;
+  max-width: 88ch;
+}
+#history-date {
+  margin-inline-end: 0.35em;
+}
+#history-link {
+  display: inline-block;
+  color: var(--green);
+  text-underline-offset: 3px;
+}
 .privacy {
   margin-bottom: 20px;
 }

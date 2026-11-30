@@ -11,7 +11,7 @@ sources = [
     "interpret.swift", "public/index.html", "public/style.css", "public/app.mjs",
     "public/translate.mjs", "public/examples.json", "scripts/check-examples.mjs",
     "scripts/package-source.py", "scripts/build-classics.py", "proofs/Classics.lean",
-    "public/notebook.mjs", "public/classics.json", "public/collection.mjs", "public/analytics.js",
+    "public/proof-history.mjs", "public/notebook.mjs", "public/classics.json", "public/collection.mjs", "public/analytics.js",
 ]
 with ZipFile(archive, "w", compression=ZIP_DEFLATED) as out:
     for name in sources:

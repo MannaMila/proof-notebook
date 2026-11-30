@@ -1,3 +1,4 @@
+import { proofHistory, datedTitle } from "./proof-history.mjs";
 import { drawConstruction, explainSetup } from "./notebook.mjs";
 import { setupCollection, proofModel } from "./collection.mjs";
 import { lessons, translate } from "./translate.mjs";
@@ -96,7 +97,9 @@ function option(value, name) {
   o.textContent = name;
   select.add(o);
 }
-lessons.forEach((l, i) => option(String(i), l.name));
+lessons.forEach((l, i) =>
+  option(String(i), localEdition ? l.name : datedTitle(i, l.name)),
+);
 function draftTitle(id) {
   return (
     drafts[id]
@@ -580,6 +583,14 @@ function openDraft(id) {
   $("proof-meta").textContent = classic
     ? classic.topic + " · " + classic.method
     : "";
+  const history = !localEdition && proofHistory[id];
+  $("proof-history").hidden = !history;
+  if (history) {
+    $("history-date").textContent = history.date;
+    $("history-note").textContent = history.note;
+    $("history-link").href = history.url;
+    $("history-link").textContent = history.title;
+  }
   $("goalbox").open = false;
   selected = 0;
   resetInk();

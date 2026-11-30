@@ -96,6 +96,7 @@ const files = {
   "/": "index.html",
   "/app.mjs": "app.mjs",
   "/collection.mjs": "collection.mjs",
+  "/proof-history.mjs": "proof-history.mjs",
   "/notebook.mjs": "notebook.mjs",
   "/analytics.js": "analytics.js",
   "/style.css": "style.css",

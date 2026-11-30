@@ -57,3 +57,27 @@ test("typed quantifiers preserve domains, scope and open goals", () => {
     assert.ok(r.rows.every((row) => !row.issue));
   }
 });
+
+test("every published picker entry has a dated record and a reading link", async () => {
+  const { proofHistory, datedTitle } = await import(
+    "./public/proof-history.mjs"
+  );
+  const { proofs } = JSON.parse(
+    await readFile(new URL("./public/classics.json", import.meta.url)),
+  );
+  const items = [
+    ...proofs,
+    ...lessons.map((lesson, i) => ({ ...lesson, id: String(i) })),
+  ];
+  assert.deepEqual(
+    Object.keys(proofHistory).sort(),
+    items.map((item) => item.id).sort(),
+  );
+  for (const { id, name } of items) {
+    const { date, note, title, url } = proofHistory[id];
+    assert.match(date, /\d/);
+    assert.ok(note && title);
+    assert.equal(new URL(url).protocol, "https:");
+    assert.equal(datedTitle(id, name), date + " · " + name);
+  }
+});

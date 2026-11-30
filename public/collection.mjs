@@ -1,3 +1,5 @@
+import { datedTitle } from "./proof-history.mjs";
+
 // A static reader for the excerpts and goal states exported by build-classics.py.
 function categoryGroup(name) {
   const group = document.createElement("optgroup");
@@ -36,7 +38,7 @@ export function setupCollection(catalog, select, onSelect) {
     section.append(heading);
     const list = document.createElement("ul");
     for (const proof of items) {
-      group.append(new Option(proof.name, proof.id));
+      group.append(new Option(datedTitle(proof.id, proof.name), proof.id));
       const li = document.createElement("li");
       li.dataset.method = proof.method;
       const a = document.createElement("a");
