@@ -1,0 +1,5 @@
+.cache/
+node_modules/
+public/proof-notebook-source.zip
+dist/
+social/
